@@ -60,7 +60,7 @@ Per-scenario verification status: [`docs/verification-checklist.md`](docs/verifi
 
 ## Release
 
-`.github/workflows/release.yml` runs on every push to `main` that changes `Sources/`, `Tests/`, `Package.swift`, `Package.resolved`, the build scripts, `Scripts/Info.plist`, or the workflow itself (and on manual dispatch). It runs the tests, imports the signing certificate, builds and signs the app, packages it with `Scripts/make-dmg.sh`, writes the Sparkle update feed, publishes a GitHub release `v<version>` with `Recorder-<version>.dmg` and `appcast.xml`, and deletes all older releases and their tags.
+`.github/workflows/release.yml` runs only when started by hand (**Actions > Release > Run workflow**); a push does not start it. It runs the tests, imports the signing certificate, builds and signs the app, packages it with `Scripts/make-dmg.sh`, writes the Sparkle update feed, publishes a GitHub release `v<version>` with `Recorder-<version>.dmg` and `appcast.xml`, and deletes all older releases and their tags.
 
 The version keeps `Scripts/Info.plist`'s major.minor and raises the patch (`Scripts/next-version.sh`).
 It runs on GitHub's `xcode-27` runner (macOS 27, Xcode 27), which is in public preview ([image details](https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md)). Release builds are signed with the self-signed certificate above.

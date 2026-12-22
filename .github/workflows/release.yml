@@ -1,23 +1,9 @@
-# On a push to main that changes the app or how it is packaged: run the tests, build the app for
+# Started by hand only (Actions > Release > Run workflow): run the tests, build the app for
 # Apple Silicon, package it as a DMG, and publish it as a GitHub release tagged v<version>.
 # Only the newest release is kept.
 name: Release
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'Sources/**'
-      - 'Tests/**'
-      - 'Package.swift'
-      - 'Package.resolved'
-      - 'Scripts/build-app.sh'
-      - 'Scripts/make-dmg.sh'
-      - 'Scripts/next-version.sh'
-      - 'Scripts/make-appcast.sh'
-      - 'Scripts/licenses/**'
-      - 'Scripts/Info.plist'
-      - '.github/workflows/release.yml'
   workflow_dispatch:
 
 permissions:
